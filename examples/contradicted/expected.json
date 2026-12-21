@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "rule_version": "1.0.0",
+    "policy": "strict",
+    "model_revisions": {},
+    "engine": "rules"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The library accepts cash.",
+      "answer_span": {
+        "start": 0,
+        "end": 25,
+        "text": "The library accepts cash."
+      },
+      "verdict": "CONTRADICTED",
+      "reason_code": "NEGATION_CONFLICT",
+      "explanation": "The reference states the opposite polarity for the same fact.",
+      "review_required": false,
+      "evidence": [
+        {
+          "sentence_id": 1,
+          "start": 0,
+          "end": 33,
+          "text": "The library does not accept cash."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "SUPPORTED": 0,
+    "CONTRADICTED": 1,
+    "NOT_MENTIONED": 0,
+    "total_claims": 1,
+    "support_rate": 0.0
+  }
+}

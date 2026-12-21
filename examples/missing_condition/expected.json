@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "rule_version": "1.0.0",
+    "policy": "strict",
+    "model_revisions": {},
+    "engine": "rules"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Refunds are available.",
+      "answer_span": {
+        "start": 0,
+        "end": 22,
+        "text": "Refunds are available."
+      },
+      "verdict": "NOT_MENTIONED",
+      "reason_code": "MISSING_CONDITION",
+      "explanation": "The reference includes an approval or availability condition omitted from this claim.",
+      "review_required": true,
+      "evidence": [
+        {
+          "sentence_id": 1,
+          "start": 0,
+          "end": 41,
+          "text": "Refunds are available only with approval."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "SUPPORTED": 0,
+    "CONTRADICTED": 0,
+    "NOT_MENTIONED": 1,
+    "total_claims": 1,
+    "support_rate": 0.0
+  }
+}

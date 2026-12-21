@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The company supports Python.",
+      "verdict": "SUPPORTED",
+      "reason_code": "EXACT_MATCH",
+      "answer_span": {
+        "start": 0,
+        "end": 37,
+        "text": "The company supports Python and Java."
+      },
+      "review_required": false,
+      "evidence": [
+        {
+          "sentence_id": 1,
+          "start": 0,
+          "end": 54,
+          "text": "The company supports Python but does not support Java."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "The company supports Java.",
+      "verdict": "CONTRADICTED",
+      "reason_code": "NEGATION_CONFLICT",
+      "answer_span": {
+        "start": 0,
+        "end": 37,
+        "text": "The company supports Python and Java."
+      },
+      "review_required": false,
+      "evidence": [
+        {
+          "sentence_id": 1,
+          "start": 0,
+          "end": 54,
+          "text": "The company supports Python but does not support Java."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "The company supports Ruby.",
+      "verdict": "NOT_MENTIONED",
+      "reason_code": "NO_EVIDENCE",
+      "answer_span": {
+        "start": 38,
+        "end": 64,
+        "text": "The company supports Ruby."
+      },
+      "review_required": false,
+      "evidence": []
+    }
+  ],
+  "summary": {
+    "SUPPORTED": 1,
+    "CONTRADICTED": 1,
+    "NOT_MENTIONED": 1,
+    "total_claims": 3,
+    "support_rate": 0.3333333333333333
+  }
+}

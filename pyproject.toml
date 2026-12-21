@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reference-claim-checker"
+version = "0.1.0"
+description = "Conservative, offline reference claim checking with traceable evidence"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.scripts]
+claim-checker = "claim_checker.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "mypy>=1.15,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claim_checker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/claim_checker"]
