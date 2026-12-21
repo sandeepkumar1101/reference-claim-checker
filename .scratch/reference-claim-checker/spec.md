@@ -1,6 +1,6 @@
 # Reference Claim Checker: take-home baseline
 
-Status: Confirmed by the user invoking implement; implementation in progress.
+Status: Implemented and verified locally. Public publication remains deferred.
 
 ## Goal and delivery
 
@@ -16,6 +16,7 @@ Public repository publication is a separate subsequent step. Models, broad seman
 - Implement the company fixture exactly, producing Python, Java, and Ruby claims in answer order with EXACT_MATCH, NEGATION_CONFLICT, and NO_EVIDENCE respectively.
 - Share extraction rules for answer and reference clauses. Handle simple coordinated objects and a negated predicate without hard-coded entity or product names.
 - Compare every claim against every reference clause. Require aligned subject, predicate, object, polarity, and all relevant qualifiers for decisive matches.
+- Treat indefinite noun phrases (a/an) and pronouns as unresolved referents; matching wording alone cannot establish entity identity.
 - Retain an unparsed factual sentence as an unresolved claim: NOT_MENTIONED / AMBIGUOUS_SCOPE, review_required true. A runtime error must instead fail the command.
 - Add the narrow missing-condition case: reference 'Refunds are available only with approval.' and answer 'Refunds are available.' Return NOT_MENTIONED / MISSING_CONDITION, include the original reference sentence, and request review. Broader condition interpretation remains deferred.
 - Preserve conflicting evidence about the same scoped fact: NOT_MENTIONED / CONFLICTING_EVIDENCE, with both passages and review required, independent of sentence order.

@@ -178,3 +178,17 @@ def test_standalone_examples(name):
     report = json.loads(result.stdout)
     assert report == json.loads((directory / "expected.json").read_text())
     assert_slices(report, (directory / "reference.txt").read_text(), (directory / "answer.txt").read_text())
+
+
+@pytest.mark.parametrize("reference,answer", [
+    ("A company supports Java.", "A company does not support Java."),
+    ("An organization supports Java.", "An organization does not support Java."),
+    ("Someone supports Java.", "Someone does not support Java."),
+    ("Acme supports a language.", "Acme does not support a language."),
+])
+def test_indefinite_referents_do_not_establish_contradiction(tmp_path, reference, answer):
+    report = check_text(tmp_path, reference, answer)
+    claim, = report["claims"]
+    assert (claim["verdict"], claim["reason_code"], claim["review_required"]) == (
+        "NOT_MENTIONED", "AMBIGUOUS_SCOPE", True,
+    )

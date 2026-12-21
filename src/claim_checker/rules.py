@@ -23,11 +23,15 @@ UNSAFE = re.compile(
     r"\b(or|nor|if|unless|except|only|all|some|every|any|no|never|always|"
     r"sometimes|usually|may|must|might|can|could|should|would|will|"
     r"before|after|during|until|since|when|where|which|who|that|"
-    r"not|both|either|neither|it|its|they|their|he|she|we|you|i|this|these|those)\b",
+    r"not|both|either|neither|it|its|they|their|he|she|we|you|i|this|these|those|"
+    r"someone|somebody|something|anyone|anybody|anything|everyone|everybody|"
+    r"everything|nobody|nothing|one|another|others|each|none|me|him|her|us|them|"
+    r"my|your|his|our|mine|yours|hers|ours|theirs|myself|yourself|himself|"
+    r"herself|itself|ourselves|yourselves|themselves)\b",
     re.IGNORECASE,
 )
 WORD = r"[^\W\d_]+(?:[-'][^\W\d_]+)*"
-NOUN = re.compile(rf"(?:the\s+|a\s+|an\s+)?{WORD}", re.IGNORECASE)
+NOUN = re.compile(rf"(?:the\s+)?{WORD}", re.IGNORECASE)
 
 
 @dataclass(frozen=True)

@@ -59,7 +59,7 @@ The third example is the “in-between” case: the policy mentions refunds, but
 
 This is a deliberately limited grammar, not a general English parser:
 
-- Subjects and objects are one alphabetic word, optionally preceded by `the`, `a`, or `an`. Unicode letters, internal hyphens, and apostrophes are accepted. Determiners remain significant: `company` and `the company` are not automatically equated.
+- Subjects and objects are one alphabetic word, optionally preceded by `the`. Indefinite noun phrases (`a`/`an`) and pronouns request review because their referents may differ. Unicode letters, internal hyphens, and apostrophes are accepted. Determiners remain significant: `company` and `the company` are not automatically equated.
 - Present-tense verbs: `support`, `offer`, `accept`, `require`, `include`, `provide`, `allow`, and `permit`, plus their third-person singular forms. Entities and product names are not hard-coded.
 - Explicit negation: `does not` / `do not` followed by a supported verb.
 - Positive object coordination: `The library accepts cards and cash.` yields two claims. Shared negation over coordinated objects is ambiguous and is not split.
@@ -84,7 +84,7 @@ Successful checks exit **0**, including contradictions. Invalid UTF-8, unreadabl
 
 The first acceptance test was run failing before the package implementation. Further changes were exercised through the CLI: generalization to different entities and verbs, reversed negation, missing conditions, conflicting passages in both orders, unresolved scope, empty inputs, Unicode/CRLF source slices, and invalid files. No internal parser functions are mocked by these tests.
 
-Verified locally on Python 3.11.15 on macOS: 34 pytest cases passed with OS-level networking denied, strict mypy passed, and the built wheel ran offline from outside the checkout after installation. These are regression checks, not an accuracy benchmark.
+Verified locally on Python 3.11.15 on macOS: 38 pytest cases passed with OS-level networking denied, strict mypy passed, and the built wheel ran offline from outside the checkout after installation. These are regression checks, not an accuracy benchmark.
 
 The runtime and development dependencies are pinned in `uv.lock`; the build backend is pinned in `pyproject.toml`. Setup needs downloads on a fresh machine. Once installed, invoke the virtual environment's Python directly for offline runs; `uv sync --locked --offline` also works when the necessary artifacts are cached.
 
